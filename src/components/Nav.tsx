@@ -15,6 +15,7 @@ const tools: Tool[] = [
   { href: "/qa-lab", label: "QA Lab", blurb: "AI website tester with PDF bug reports" },
   { href: "/logo-lab", label: "Logo Lab", blurb: "AI logo generator — SVG & PNG" },
   { href: "/thumbnail-lab", label: "Thumbnail Lab", blurb: "AI YouTube thumbnails in 4K" },
+  { href: "https://studio.salmansadiq.com", label: "Salman Studio", blurb: "Browser design editor — templates, image & video export" },
 ];
 
 const after = [

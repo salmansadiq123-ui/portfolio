@@ -17,6 +17,7 @@ export function GET() {
 
 ## Tools
 ${labs.map((l) => `- [${l.name}](${abs(`/${l.slug}`)}): ${l.description}${l.free ? " Free." : " Passcode access."}`).join("\n")}
+- [Salman Studio](https://studio.salmansadiq.com): Browser design editor for social posts, flyers and ads, with templates and PNG, JPG and video export. Free account.
 
 ${labs
   .map((l) => `### ${l.name} FAQ\n${l.faq.map((f) => `- **${f.q}** ${f.a}`).join("\n")}`)
