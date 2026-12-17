@@ -46,7 +46,7 @@ async function batch(brief: LogoBrief, count: number, deadline: number, avoid?: 
       { role: "system", content: SYSTEM },
       { role: "user", content: briefLines(brief, count, avoid) },
     ],
-    { maxTokens: 10000, temperature: 0.9, deadline, attemptMs: 60000 },
+    { maxTokens: 10000, temperature: 0.9, deadline, attemptMs: 60000, effort: "low" },
   );
   return (out.logos ?? [])
     .map((l) => {

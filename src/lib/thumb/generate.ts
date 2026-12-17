@@ -58,7 +58,7 @@ export async function generateConcepts(brief: ThumbBrief, count: number): Promis
       { role: "system", content: SYSTEM },
       { role: "user", content: lines.join("\n") },
     ],
-    { maxTokens: 8000, temperature: 0.95, deadline: Date.now() + 100000, attemptMs: 60000 },
+    { maxTokens: 8000, temperature: 0.95, deadline: Date.now() + 100000, attemptMs: 60000, effort: "low" },
   );
 
   const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");

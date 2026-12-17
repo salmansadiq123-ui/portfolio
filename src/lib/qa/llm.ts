@@ -28,9 +28,11 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let lastCall = 0;
 // When a model is rate-limited or overloaded, skip it until this time.
 const benchedUntil = new Map<string, number>();
+// Models that rejected the reasoning_effort field (non-thinking models): send them plain requests.
+const noEffort = new Set<string>();
 
 /** Sends a chat request and parses a JSON object out of the reply. Throttled, retried and falls back across models. */
-export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, deadline, temperature = 0.2, attemptMs = 45000 }: { maxTokens?: number; deadline?: number; temperature?: number; attemptMs?: number } = {}): Promise<T> {
+export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, deadline, temperature = 0.2, attemptMs = 45000, effort }: { maxTokens?: number; deadline?: number; temperature?: number; attemptMs?: number; effort?: "low" | "medium" } = {}): Promise<T> {
   const limit = deadline ?? Date.now() + 25000;
   let lastError = "LLM unavailable";
   for (let attempt = 0; attempt < MODELS.length + 4; attempt++) {
@@ -53,7 +55,15 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
       res = await fetch(`${BASE_URL}/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LLM_API_KEY}` },
-        body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, response_format: { type: "json_object" } }),
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature,
+          max_tokens: maxTokens,
+          response_format: { type: "json_object" },
+          // Thinking models can spend a minute reasoning before they answer; creative tools don't need that.
+          ...(effort && IS_GEMINI && !noEffort.has(model) ? { reasoning_effort: effort } : {}),
+        }),
         signal: AbortSignal.timeout(Math.max(1000, Math.min(attemptMs, limit - Date.now()))),
       });
     } catch (e) {
@@ -73,7 +83,11 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
     }
     if (res.status === 404 || (res.status === 400 && attempt < MODELS.length)) {
       // A retired or unknown model name: skip it for the rest of this instance and try the next one.
-      const errBody = (await res.text().catch(() => "")).slice(0, 200);
+      const errBody = (await res.text().catch(() => "")).slice(0, 300);
+      if (res.status === 400 && effort && !noEffort.has(model) && /reasoning|thinking|budget/i.test(errBody)) {
+        noEffort.add(model);
+        continue;
+      }
       if (res.status === 404 || /model/i.test(errBody)) {
         benchedUntil.set(model, Date.now() + 6 * 3_600_000);
         lastError = `AI model unavailable (${model})`;
