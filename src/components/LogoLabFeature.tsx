@@ -41,7 +41,7 @@ export default function LogoLabFeature() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
-            <span className="labf__note mono">Free · powered by Gemini</span>
+            <span className="labf__note mono">Free · AI-powered</span>
           </div>
         </div>
       </div>

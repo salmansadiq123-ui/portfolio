@@ -116,7 +116,7 @@ export default function LogoLab() {
           <button type="submit" className="btn" disabled={busy}>
             {busy ? "Designing…" : logos.length ? "Generate new logos" : "Generate logos"}
           </button>
-          <p className="lab__fine">Gemini draws four directions as vector SVG, usually in 15–40 seconds. Free to use; a few runs per visitor every 10 minutes.</p>
+          <p className="lab__fine">The AI draws four directions as vector SVG, usually in 15–40 seconds. Free to use; a few runs per visitor every 10 minutes.</p>
           {error && <p className="lab__error" role="alert">{error}</p>}
         </div>
       </form>

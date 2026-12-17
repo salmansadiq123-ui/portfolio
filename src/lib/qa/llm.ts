@@ -67,7 +67,8 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
         signal: AbortSignal.timeout(Math.max(1000, Math.min(attemptMs, limit - Date.now()))),
       });
     } catch (e) {
-      lastError = `LLM request failed: ${(e as Error).message}`;
+      console.warn(`[llm] ${model} request failed: ${(e as Error).message}`);
+      lastError = "The AI service took too long to answer. Try again.";
       benchedUntil.set(model, Date.now() + 15000);
       continue;
     }
@@ -90,12 +91,16 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
       }
       if (res.status === 404 || /model/i.test(errBody)) {
         benchedUntil.set(model, Date.now() + 6 * 3_600_000);
-        lastError = `AI model unavailable (${model})`;
+        lastError = "AI model unavailable";
         continue;
       }
-      throw new Error(`LLM error ${res.status}: ${errBody}`);
+      console.warn(`[llm] ${model} ${res.status}: ${errBody}`);
+      throw new Error(`The AI service returned an error (${res.status}). Try again.`);
     }
-    if (!res.ok) throw new Error(`LLM error ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      console.warn(`[llm] ${model} ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      throw new Error(`The AI service returned an error (${res.status}). Try again.`);
+    }
 
     const data = await res.json();
     const text: string = data?.choices?.[0]?.message?.content ?? "";

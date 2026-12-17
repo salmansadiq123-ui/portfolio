@@ -197,7 +197,7 @@ export async function generateBackground(opts: {
         lastError = quotaError = noFreeTier
           ? "AI photo art isn't part of the free tier."
           : daily
-            ? "Today's free Gemini quota for AI art is used up."
+            ? "Today's free quota for AI art is used up."
             : "AI art rate limit reached — try again in a minute.";
       } else if (res.status === 404 || res.status === 400 || res.status === 403) {
         benchedUntil.set(model, Date.now() + 3_600_000);
@@ -215,5 +215,5 @@ export async function generateBackground(opts: {
     lastError = "The AI didn't return an image (it may have declined the prompt).";
   }
   if (tried.length) console.warn("[thumbnail] image models failed:", tried.join(" | "));
-  return { error: quotaError || lastError, tried } as { error: string };
+  return { error: quotaError || lastError } as { error: string };
 }

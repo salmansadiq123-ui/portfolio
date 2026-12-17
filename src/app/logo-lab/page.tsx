@@ -18,7 +18,7 @@ export default function LogoLabPage() {
           </h1>
         </div>
         <p className="section__aside">
-          Tell it about your brand and pick a style. Gemini sketches four logo directions as clean vector files — a fast
+          Tell it about your brand and pick a style. The AI sketches four logo directions as clean vector files — a fast
           starting point before the real design work.
         </p>
       </div>

@@ -18,7 +18,7 @@ export default function ThumbnailLabPage() {
           </h1>
         </div>
         <p className="section__aside">
-          Describe your video and pick a look. Gemini writes the hook, art-directs each concept and paints the scene; you fine-tune the text and
+          Describe your video and pick a look. The AI writes the hook, art-directs each concept and paints the scene; you fine-tune the text and
           colours, then download a crisp 3840×2160 thumbnail.
         </p>
       </div>

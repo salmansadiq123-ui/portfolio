@@ -351,7 +351,7 @@ export default function ThumbnailLab() {
         </label>
         <label className="field">
           <span>Topics / keywords <em>optional</em></span>
-          <input type="text" maxLength={200} placeholder="e.g. AI, design, Gemini, YouTube growth" value={topics} onChange={(e) => setTopics(e.target.value)} disabled={busy} />
+          <input type="text" maxLength={200} placeholder="e.g. AI, design, YouTube growth" value={topics} onChange={(e) => setTopics(e.target.value)} disabled={busy} />
         </label>
         <label className="field">
           <span>Niche</span>
@@ -462,7 +462,7 @@ export default function ThumbnailLab() {
           {photo && (
             <label className="thumb__check">
               <input type="checkbox" checked={photoToAi} onChange={(e) => setPhotoToAi(e.target.checked)} disabled={busy} />
-              Blend me into the AI artwork (sends the photo to Google Gemini)
+              Blend me into the AI artwork (sends the photo to the AI image service)
             </label>
           )}
         </div>
@@ -472,7 +472,7 @@ export default function ThumbnailLab() {
             {busy ? "Designing…" : concepts.length ? "Generate new thumbnails" : "Generate thumbnails"}
           </button>
           <p className="lab__fine">
-            Every field is optional — Gemini turns whatever you give it into 3 ready-to-download thumbnails, rendered at a true 3840×2160. Free to use; a few runs per visitor
+            Every field is optional — the AI turns whatever you give it into 3 ready-to-download thumbnails, rendered at a true 3840×2160. Free to use; a few runs per visitor
             every 10 minutes.
           </p>
           {error && (
@@ -552,7 +552,7 @@ export default function ThumbnailLab() {
                 </div>
                 <p className="lab__fine">
                   {currentBg?.state === "ai"
-                    ? "Background painted by Gemini; headline, graphics and effects rendered sharp at 3840×2160."
+                    ? "Background painted by AI; headline, graphics and effects rendered sharp at 3840×2160."
                     : currentBg?.state === "designed"
                       ? `Using a designed background${currentBg.note ? ` (${currentBg.note.replace(/\.$/, "")})` : ""}. Everything is rendered natively at 3840×2160.`
                       : "Painting the AI background…"}

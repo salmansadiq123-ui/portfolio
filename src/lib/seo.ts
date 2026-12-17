@@ -79,7 +79,7 @@ export const labs: Lab[] = [
     name: "Logo Lab",
     title: "Logo Lab — Free AI Logo Generator (SVG & PNG)",
     description:
-      "Free AI logo generator: describe your brand, pick a style and get four vector logo directions designed with Google Gemini — download each as SVG or PNG.",
+      "Free AI logo generator: describe your brand, pick a style and get four vector logo directions designed by AI — download each as SVG or PNG.",
     category: "DesignApplication",
     free: true,
     features: [
@@ -91,7 +91,7 @@ export const labs: Lab[] = [
     steps: [
       { name: "Describe the brand", text: "Enter the brand name, what it does and any colours or ideas you have in mind." },
       { name: "Pick a style", text: `Choose a style (${LOGO_STYLES.slice(0, 4).join(", ")} and more) and a logo type.` },
-      { name: "Download", text: "Gemini drafts four vector logo directions; download the ones you like as SVG or PNG." },
+      { name: "Download", text: "The AI drafts four vector logo directions; download the ones you like as SVG or PNG." },
     ],
     faq: [
       { q: "Is Logo Lab free?", a: "Yes. Logo Lab is free with no sign-up; there is only a short cool-down if you generate a very large number of logos in a few minutes." },
@@ -104,7 +104,7 @@ export const labs: Lab[] = [
         q: "Can I use the logos commercially?",
         a: "They are AI-drafted starting points. Check that a logo is distinctive and not similar to an existing trademark before you use it; for a finished identity, Salman Sadiq offers professional logo and brand design.",
       },
-      { q: "Which AI model makes the logos?", a: "Google Gemini writes the vector artwork; the site turns it into clean, downloadable SVG files." },
+      { q: "How are the logos made?", a: "An AI model writes the vector artwork; the site turns it into clean, downloadable SVG files." },
     ],
   },
   {
@@ -112,7 +112,7 @@ export const labs: Lab[] = [
     name: "Thumbnail Lab",
     title: "Thumbnail Lab — Free AI YouTube Thumbnail Maker in 4K",
     description:
-      "Free AI YouTube thumbnail maker: describe your video, pick a style and get three 4K (3840×2160) thumbnail designs by Google Gemini — edit the text and colours, then download PNG or a YouTube-ready JPG.",
+      "Free AI YouTube thumbnail maker: describe your video, pick a style and get three 4K (3840×2160) thumbnail designs made with AI — edit the text and colours, then download PNG or a YouTube-ready JPG.",
     category: "DesignApplication",
     free: true,
     features: [
@@ -123,7 +123,7 @@ export const labs: Lab[] = [
     ],
     steps: [
       { name: "Describe the video", text: "Enter the video title or topic — every field is optional, including niche, mood and style." },
-      { name: "Pick a concept", text: "Gemini writes the hook and art-directs three thumbnail concepts." },
+      { name: "Pick a concept", text: "The AI writes the hook and art-directs three thumbnail concepts." },
       { name: "Fine-tune and download", text: "Adjust text and colours, then download a crisp 3840×2160 PNG or YouTube-ready JPG." },
     ],
     faq: [
@@ -135,7 +135,7 @@ export const labs: Lab[] = [
       { q: "What thumbnail styles can I choose?", a: `${THUMB_STYLES.join(", ")}.` },
       {
         q: "How does the AI design a thumbnail?",
-        a: "Google Gemini writes a short hook headline, picks a colour palette and layout, and directs the background art; your browser then renders the text and graphics at full 4K resolution.",
+        a: "The AI writes a short hook headline, picks a colour palette and layout, and directs the background art; your browser then renders the text and graphics at full 4K resolution.",
       },
       { q: "Can I edit the thumbnail after it's generated?", a: "Yes. You can change the headline, colours and layout before downloading." },
     ],

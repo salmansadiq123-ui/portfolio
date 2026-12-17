@@ -211,6 +211,6 @@ function renderHtml(url: string, runs: RunResult[], findings: (Finding & { viewp
   ${runHtml}
 
   <div class="method-wrap"><h2 class="section">Method &amp; limits</h2>
-  <p class="method">Tested in headless Chromium with mobile (iPhone-sized, touch) and desktop emulation — not real Safari or real devices. An AI tester (vision LLM) chose the flows from screenshots and page structure; automated checks covered performance timing, accessibility (axe-core, WCAG 2 A/AA), SEO meta tags, console and network errors, links and layout. Credentials were used only for this run, never stored and never sent to the AI model. Treat AI findings as leads to confirm, and use this report alongside a manual test plan.</p></div>
+  <p class="method">Tested in headless Chromium with mobile (iPhone-sized, touch) and desktop emulation — not real Safari or real devices. An AI tester chose the flows from screenshots and page structure; automated checks covered performance timing, accessibility (axe-core, WCAG 2 A/AA), SEO meta tags, console and network errors, links and layout. Credentials were used only for this run, never stored and never sent to the AI model. Treat AI findings as leads to confirm, and use this report alongside a manual test plan.</p></div>
   </body></html>`;
 }

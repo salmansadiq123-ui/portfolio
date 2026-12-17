@@ -19,7 +19,7 @@ export default function ThumbnailLabFeature() {
             Thumbnails in <span className="serif">4K.</span>
           </h2>
           <p className="section__aside" style={{ marginTop: 24 }}>
-            Give it your video title, description and topics, pick a style — modern, bold, cinematic, gaming, neon and more — and Gemini designs
+            Give it your video title, description and topics, pick a style — modern, bold, cinematic, gaming, neon and more — and the AI designs
             click-worthy YouTube thumbnails. Edit the text and colours, then download at 3840×2160.
           </p>
           <div className="labf__cta">
@@ -29,7 +29,7 @@ export default function ThumbnailLabFeature() {
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
-            <span className="labf__note mono">Free · powered by Gemini · 3840×2160</span>
+            <span className="labf__note mono">Free · AI-powered · 3840×2160</span>
           </div>
         </div>
         <Reveal y={60}>
