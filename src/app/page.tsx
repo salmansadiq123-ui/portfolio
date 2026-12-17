@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Manifesto from "@/components/Manifesto";
 import Featured from "@/components/Featured";
+import AppDesign from "@/components/AppDesign";
 import Catalog from "@/components/Catalog";
 import Services from "@/components/Services";
 import QA from "@/components/QA";
@@ -14,9 +15,9 @@ import Contact from "@/components/Contact";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Salman Sadiq — Graphic Designer & QA Engineer",
+  title: "Salman Sadiq — UI/UX & Graphic Designer, QA Engineer",
   description:
-    "Portfolio of Salman Sadiq, Graphic Designer & QA Engineer at Kakushin, Rawalpindi. Brand identity, social campaigns, editorial design and product QA — plus free AI tools: QA Lab, Logo Lab and Thumbnail Lab.",
+    "Portfolio of Salman Sadiq, UI/UX & Graphic Designer and QA Engineer at Kakushin, Rawalpindi. Mobile app UI/UX, brand identity, social campaigns, editorial design and product QA — plus free AI tools: QA Lab, Logo Lab and Thumbnail Lab.",
   path: "/",
 });
 
@@ -28,6 +29,7 @@ export default function Home() {
       <Marquee />
       <Manifesto />
       <Featured />
+      <AppDesign />
       <Catalog />
       <Services />
       <QA />

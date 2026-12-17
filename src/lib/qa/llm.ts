@@ -5,10 +5,18 @@
 const BASE_URL = (process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai").replace(/\/$/, "");
 const IS_GEMINI = BASE_URL.includes("generativelanguage.googleapis.com");
 // Free-tier quotas are per model, so a lighter fallback model keeps runs going when the main one is limited.
+// Gemini often answers 503 "overloaded" on one model while others are fine, so keep several to fall back on.
+const GEMINI_FALLBACKS = ["gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 const MODELS = [
-  process.env.LLM_MODEL || "gemini-flash-latest",
-  process.env.LLM_FALLBACK_MODEL ?? (IS_GEMINI ? "gemini-flash-lite-latest" : ""),
-].filter(Boolean);
+  ...new Set(
+    [
+      process.env.LLM_MODEL || "gemini-flash-latest",
+      ...(process.env.LLM_FALLBACK_MODEL !== undefined ? process.env.LLM_FALLBACK_MODEL.split(",") : IS_GEMINI ? GEMINI_FALLBACKS : []),
+    ]
+      .map((m) => m.trim())
+      .filter(Boolean),
+  ),
+];
 const MIN_INTERVAL = Number(process.env.LLM_MIN_INTERVAL_MS || 4000);
 
 export const llmConfigured = () => !!process.env.LLM_API_KEY;
@@ -22,10 +30,10 @@ let lastCall = 0;
 const benchedUntil = new Map<string, number>();
 
 /** Sends a chat request and parses a JSON object out of the reply. Throttled, retried and falls back across models. */
-export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, deadline, temperature = 0.2 }: { maxTokens?: number; deadline?: number; temperature?: number } = {}): Promise<T> {
+export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, deadline, temperature = 0.2, attemptMs = 45000 }: { maxTokens?: number; deadline?: number; temperature?: number; attemptMs?: number } = {}): Promise<T> {
   const limit = deadline ?? Date.now() + 25000;
   let lastError = "LLM unavailable";
-  for (let attempt = 0; attempt < 6; attempt++) {
+  for (let attempt = 0; attempt < MODELS.length + 4; attempt++) {
     const model = MODELS.find((m) => (benchedUntil.get(m) ?? 0) < Date.now());
     if (!model) {
       // Every model is benched: wait for the soonest one, if the run has time for it.
@@ -44,7 +52,7 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LLM_API_KEY}` },
         body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, response_format: { type: "json_object" } }),
-        signal: AbortSignal.timeout(Math.max(5000, Math.min(45000, limit - Date.now()))),
+        signal: AbortSignal.timeout(Math.max(5000, Math.min(attemptMs, limit - Date.now()))),
       });
     } catch (e) {
       lastError = `LLM request failed: ${(e as Error).message}`;
@@ -58,8 +66,18 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
       const hinted = Number(res.headers.get("retry-after")) || Number(errBody.match(/retry(?:Delay"?\s*:\s*"|\s+in\s+)(\d+(?:\.\d+)?)s/i)?.[1]);
       const daily = /per\s*day|PerDay/i.test(errBody);
       benchedUntil.set(model, Date.now() + (daily ? 3_600_000 : hinted ? hinted * 1000 + 1000 : 20000));
-      lastError = res.status === 429 ? (daily ? "Free daily AI quota used up" : "AI rate limit reached (free tier)") : `AI model overloaded (${res.status})`;
+      lastError = res.status === 429 ? (daily ? "Free daily AI quota used up — try again tomorrow" : "The AI is busy (free-tier limit). Wait a minute and try again.") : "The AI service is busy right now. Wait a moment and try again.";
       continue;
+    }
+    if (res.status === 404 || (res.status === 400 && attempt < MODELS.length)) {
+      // A retired or unknown model name: skip it for the rest of this instance and try the next one.
+      const errBody = (await res.text().catch(() => "")).slice(0, 200);
+      if (res.status === 404 || /model/i.test(errBody)) {
+        benchedUntil.set(model, Date.now() + 6 * 3_600_000);
+        lastError = `AI model unavailable (${model})`;
+        continue;
+      }
+      throw new Error(`LLM error ${res.status}: ${errBody}`);
     }
     if (!res.ok) throw new Error(`LLM error ${res.status}: ${(await res.text()).slice(0, 200)}`);
 

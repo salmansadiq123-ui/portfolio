@@ -1254,5 +1254,163 @@
    "w": 1024,
    "h": 1024
   }
+ ],
+ "critterpop": [
+  {
+   "src": "/work/critterpop/01.webp",
+   "w": 1024,
+   "h": 500
+  },
+  {
+   "src": "/work/critterpop/02.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/critterpop/03.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/critterpop/04.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/critterpop/05.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/critterpop/06.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/critterpop/07.webp",
+   "w": 720,
+   "h": 1280
+  }
+ ],
+ "yapzoo": [
+  {
+   "src": "/work/yapzoo/01.webp",
+   "w": 1024,
+   "h": 500
+  },
+  {
+   "src": "/work/yapzoo/02.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/03.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/04.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/05.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/06.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/07.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/08.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/yapzoo/09.webp",
+   "w": 720,
+   "h": 1280
+  }
+ ],
+ "colorsort": [
+  {
+   "src": "/work/colorsort/01.webp",
+   "w": 1024,
+   "h": 500
+  },
+  {
+   "src": "/work/colorsort/02.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/colorsort/03.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/colorsort/04.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/colorsort/05.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/colorsort/06.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/colorsort/07.webp",
+   "w": 720,
+   "h": 1280
+  }
+ ],
+ "sproutopia": [
+  {
+   "src": "/work/sproutopia/01.webp",
+   "w": 1024,
+   "h": 500
+  },
+  {
+   "src": "/work/sproutopia/02.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/sproutopia/03.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/sproutopia/04.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/sproutopia/05.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/sproutopia/06.webp",
+   "w": 720,
+   "h": 1280
+  },
+  {
+   "src": "/work/sproutopia/07.webp",
+   "w": 720,
+   "h": 1280
+  }
  ]
 }

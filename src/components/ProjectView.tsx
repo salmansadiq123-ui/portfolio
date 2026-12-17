@@ -22,7 +22,7 @@ export default function ProjectView({ project: p }: { project: Project }) {
   return (
     <>
       <section className="phero wrap">
-        <Link href="/#work" className="phero__back">
+        <Link href={p.type === "Own app · UI/UX" ? "/#uiux" : "/#work"} className="phero__back">
           ← All work
         </Link>
         <h1 className="phero__title" style={{ overflow: "hidden" }}>

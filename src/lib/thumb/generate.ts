@@ -195,7 +195,7 @@ export async function generateBackground(opts: {
         const daily = noFreeTier || /PerDay/i.test(body);
         benchedUntil.set(model, Date.now() + (daily ? 3_600_000 : 60_000));
         lastError = quotaError = noFreeTier
-          ? "AI art isn't included in this Gemini key's free tier."
+          ? "AI photo art isn't part of the free tier."
           : daily
             ? "Today's free Gemini quota for AI art is used up."
             : "AI art rate limit reached — try again in a minute.";

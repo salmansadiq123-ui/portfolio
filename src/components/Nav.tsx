@@ -6,6 +6,7 @@ import ToolsMenu, { type Tool } from "./ToolsMenu";
 
 const before = [
   { href: "/#work", label: "Work" },
+  { href: "/#uiux", label: "UI/UX" },
   { href: "/#catalog", label: "Catalog" },
   { href: "/#qa", label: "QA" },
 ];

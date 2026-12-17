@@ -7,7 +7,7 @@ import { useIntroReady } from "./Preloader";
 import { projects } from "@/data/projects";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const roles = ["Graphic Designer", "QA Engineer", "Brand Builder", "Visual Storyteller"];
+const roles = ["UI/UX Designer", "Graphic Designer", "QA Engineer", "Brand Builder", "Visual Storyteller"];
 
 const pick = (slug: string, i: number) => projects.find((p) => p.slug === slug)!.shots[i];
 const floats = [
@@ -97,7 +97,7 @@ export default function Hero() {
             <path id="circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
           </defs>
           <text fill="currentColor" fontSize="9.4" letterSpacing="2.6" fontFamily="var(--font-mono)">
-            <textPath href="#circle">AVAILABLE FOR WORK • DESIGN + QA • </textPath>
+            <textPath href="#circle">AVAILABLE FOR WORK • UI/UX + QA • </textPath>
           </text>
         </svg>
         <b />
@@ -117,7 +117,7 @@ export default function Hero() {
         style={{ opacity: fade }}
       >
         <p className="hero__intro">
-          Six years crafting <strong>brands, campaigns and editorial systems</strong> — and making sure the products behind
+          Six years crafting <strong>apps, brands and campaigns</strong> — designing the UI/UX and making sure the products behind
           them actually work. Currently at <strong>Kakushin</strong>, Rawalpindi.
         </p>
         <div className="hero__role">

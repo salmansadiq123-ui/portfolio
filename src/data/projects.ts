@@ -2,7 +2,7 @@ import images from "./images.json";
 
 export type Shot = { src: string; w: number; h: number };
 
-export type Category = "Social Campaign" | "Brand Identity" | "Editorial & Print" | "Illustration";
+export type Category = "UI/UX & App Design" | "Social Campaign" | "Brand Identity" | "Editorial & Print" | "Illustration";
 
 export type Project = {
   slug: keyof typeof images;
@@ -10,7 +10,7 @@ export type Project = {
   tagline: string;
   description: string;
   categories: Category[];
-  type: "Kakushin product" | "Kakushin client" | "Freelance & earlier";
+  type: "Kakushin product" | "Kakushin client" | "Freelance & earlier" | "Own app · UI/UX";
   url?: string;
   year: string;
   accent: string;
@@ -21,6 +21,54 @@ export type Project = {
 type ProjectInput = Omit<Project, "shots">;
 
 const list: ProjectInput[] = [
+  {
+    slug: "critterpop",
+    name: "Critter Pop",
+    tagline: "A sunny animal match-3 with 1000 levels",
+    description:
+      "End-to-end UI/UX for an Android match-3 game: a light sky-and-meadow theme, six hand-drawn animal tiles, a chapter map, boosters, daily gift, spin wheel and shop. I designed the flows from first launch to level win, kept every control thumb-reachable, and tuned difficulty so every 10th and 25th level feels like an event.",
+    categories: ["UI/UX & App Design", "Illustration"],
+    type: "Own app · UI/UX",
+    year: "2026",
+    accent: "#3fa9f5",
+    deliverables: ["Game UI & HUD", "Level map", "Character tiles", "Store screenshots"],
+  },
+  {
+    slug: "yapzoo",
+    name: "YapZoo",
+    tagline: "Talking animals — and a cartoon you",
+    description:
+      "A talking-animal app that repeats your voice in a funny pitch, in any language. I designed the character system, a 40-language menu, settings, the photo-to-cartoon “Me” flow (take a photo, auto-crop, adjust, talk) and a playful word counter — big touch targets and almost no reading needed, so kids can use it alone.",
+    categories: ["UI/UX & App Design", "Illustration"],
+    type: "Own app · UI/UX",
+    year: "2026",
+    accent: "#ff8a3d",
+    deliverables: ["App UX flows", "Character design", "Onboarding", "Store screenshots"],
+  },
+  {
+    slug: "colorsort",
+    name: "Color Sort",
+    tagline: "A calm candy-colored puzzle",
+    description:
+      "A relaxing ball-sort puzzle with a pastel candy palette. I designed the home screen, a 100-level star map, settings with separate music and sound controls, and the win moment — clear, low-stress screens with no timers and no clutter.",
+    categories: ["UI/UX & App Design"],
+    type: "Own app · UI/UX",
+    year: "2026",
+    accent: "#f472b6",
+    deliverables: ["Game UI", "Level map", "Settings UX", "Store screenshots"],
+  },
+  {
+    slug: "sproutopia",
+    name: "Sproutopia",
+    tagline: "Merge seeds into a garden kingdom",
+    description:
+      "A merge-garden puzzle where seeds grow into flowers, trees and castles. I designed the board, merge feedback, progress screens, difficulty select and settings, with a soft green palette that keeps a busy board easy to read.",
+    categories: ["UI/UX & App Design", "Illustration"],
+    type: "Own app · UI/UX",
+    year: "2026",
+    accent: "#5bb85b",
+    deliverables: ["Game board UI", "Progress screens", "Difficulty flow", "Store screenshots"],
+  },
   {
     slug: "dementiabuddy",
     name: "Dementia Buddy",
@@ -249,6 +297,7 @@ const list: ProjectInput[] = [
 ];
 
 export const projects: Project[] = list.map((p) => ({ ...p, shots: images[p.slug] }));
-export const categories: Category[] = ["Social Campaign", "Brand Identity", "Editorial & Print", "Illustration"];
+export const categories: Category[] = ["UI/UX & App Design", "Social Campaign", "Brand Identity", "Editorial & Print", "Illustration"];
 export const totalShots = projects.reduce((n, p) => n + p.shots.length, 0);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+export const appProjects = projects.filter((p) => p.type === "Own app · UI/UX");

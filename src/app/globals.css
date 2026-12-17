@@ -672,3 +672,91 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .mmenu__sub { display: flex; flex-direction: column; padding: 4px 0 2px 30px; }
 .mmenu .mmenu__sub a { font-size: clamp(18px, 4.6vw, 22px); font-weight: 500; color: var(--paper-dim); padding-block: 3px; transform: none; opacity: 1; }
 .mmenu .mmenu__sub a:hover, .mmenu .mmenu__sub a:focus-visible { color: var(--accent); }
+
+/* ——— UI/UX & app design ——— */
+.uxproc { list-style: none; padding: 0; margin: 0 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.uxproc__step { padding: 22px 20px 4px 0; border-right: 1px solid var(--line); margin-right: 20px; }
+.uxproc__step:last-child { border-right: 0; margin-right: 0; }
+.uxproc__step .mono { font-family: var(--font-mono), monospace; font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+.uxproc__step h3 { font-size: 20px; margin: 10px 0 6px; }
+.uxproc__step p { font-size: 14px; color: var(--paper-dim); line-height: 1.5; }
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.app { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: border-color .4s var(--ease), transform .5s var(--ease); }
+.app:hover { border-color: color-mix(in srgb, var(--app) 70%, transparent); transform: translateY(-4px); }
+.app:focus-visible { outline: 2px solid var(--app); outline-offset: 4px; }
+.app__stage { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 110%, color-mix(in srgb, var(--app) 85%, #fff) 0%, var(--app) 45%, color-mix(in srgb, var(--app) 60%, #000) 100%); }
+.phone { position: absolute; width: 27%; border-radius: 16px; padding: 4px; background: #0d0c0b; box-shadow: 0 24px 50px -18px rgba(0,0,0,.55); transition: transform .7s var(--ease); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.phone--0 { left: 13%; top: 16%; rotate: -8deg; z-index: 1; }
+.phone--1 { left: 36.5%; top: 9%; z-index: 2; }
+.phone--2 { right: 13%; top: 16%; rotate: 8deg; z-index: 1; }
+.app:hover .phone--0 { transform: translate(-8%, -3%) rotate(-3deg); }
+.app:hover .phone--1 { transform: translateY(-5%); }
+.app:hover .phone--2 { transform: translate(8%, -3%) rotate(3deg); }
+.app__body { padding: clamp(18px, 2vw, 26px); display: flex; flex-direction: column; flex: 1; }
+.app__top { display: flex; gap: 14px; align-items: center; }
+.app__icon { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.app__name { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.1; }
+.app__tag { color: var(--paper-dim); font-size: 15px; margin-top: 4px; }
+.app__go { margin-left: auto; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); transition: background .3s, color .3s; }
+.app:hover .app__go { background: var(--app); color: #fff; border-color: transparent; }
+.app .cell__tags { margin-top: 18px; }
+.uxskills { margin-top: clamp(32px, 5vw, 56px); padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+.uxskills h3 { font-size: 18px; white-space: nowrap; }
+.uxskills .cell__tags { margin-top: 0; }
+@media (max-width: 960px) {
+  .uxproc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uxproc__step { border-right: 0; margin-right: 0; padding-right: 16px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+  .uxproc__step:last-child { grid-column: 1 / -1; border-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .apps { grid-template-columns: minmax(0, 1fr); }
+  .phone { border-radius: 12px; padding: 3px; }
+  .phone img { border-radius: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .app, .phone { transition: none; } }
+.cv__apps { margin-top: 22px; }
+.cv__appgrid { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.cv__appgrid h3 { margin: 0; font-size: 10pt; font-weight: 600; }
+.cv__appgrid h3 span { color: var(--cv-accent); }
+.cv__appgrid p { margin: 2px 0 0; color: var(--cv-dim); }
+@media (max-width: 700px) { .cv__appgrid { grid-template-columns: 1fr; } }
+@media print {
+  .cv__apps { margin-top: 10px; }
+  .cv__appgrid { gap: 6px 16px; }
+  .cv__appgrid li { break-inside: avoid; }
+  .cv__side section + section { margin-top: 8px; }
+}
+/* Keeps the CV on one A4 page now that it has the App UI/UX section. */
+@media print {
+  .cv { font-size: 8.5pt; line-height: 1.33; padding: 9mm 12mm 7mm; }
+  .cv .cv__job { padding-block: 4px 5px; }
+  .cv__side .cv__group + .cv__group { margin-top: 5px; }
+  .cv__side section + section { margin-top: 6px; }
+  .cv__side .cv__plain li { margin-bottom: 1px; }
+}
+.uxsub { display: flex; align-items: baseline; gap: 10px; font-size: clamp(20px, 2vw, 26px); margin: clamp(40px, 6vw, 64px) 0 20px; }
+.uxproc + .uxsub { margin-top: 0; }
+.uxsub .mono { font-family: var(--font-mono), monospace; font-size: 12px; color: var(--paper-dim); }
+.webs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.web { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: border-color .4s var(--ease), transform .5s var(--ease); }
+.web:hover { border-color: color-mix(in srgb, var(--app) 70%, transparent); transform: translateY(-4px); }
+.web:focus-visible { outline: 2px solid var(--app); outline-offset: 4px; }
+.web__stage { position: relative; padding: 22px 26px 0 18px; aspect-ratio: 16 / 11; overflow: hidden;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app) 30%, var(--ink)) 0%, color-mix(in srgb, var(--app) 10%, var(--ink)) 100%); }
+.web__browser { border-radius: 10px 10px 0 0; overflow: hidden; background: #111; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); transition: transform .7s var(--ease); }
+.web__bar { display: flex; align-items: center; gap: 5px; padding: 7px 10px; background: #1c1b19; }
+.web__bar i { width: 7px; height: 7px; border-radius: 50%; background: #3a3833; }
+.web__bar span { margin-left: 8px; font-family: var(--font-mono), monospace; font-size: 10px; color: #8a857c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.web__browser img { display: block; width: 100%; height: auto; }
+.web__phone { position: absolute; right: 12px; bottom: -18%; width: 24%; padding: 3px; border-radius: 12px; background: #0d0c0b; box-shadow: 0 18px 36px -12px rgba(0,0,0,.6); transition: transform .7s var(--ease); }
+.web__phone img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.web:hover .web__browser { transform: translateY(-3%); }
+.web:hover .web__phone { transform: translateY(-14%); }
+.web__body { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; }
+.web__name { font-size: 19px; line-height: 1.15; }
+.web__kind { color: var(--paper-dim); font-size: 14px; margin-top: 2px; }
+@media (max-width: 1100px) { .webs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .webs { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .web, .web__browser, .web__phone { transition: none; } }

@@ -41,7 +41,8 @@ export async function generateLogos(brief: LogoBrief, count: number): Promise<Lo
       { role: "system", content: SYSTEM },
       { role: "user", content: lines.join("\n") },
     ],
-    { maxTokens: 16000, temperature: 0.9, deadline: Date.now() + 50000 },
+    // Short tries so a slow or overloaded model hands over to a fallback while there is still time.
+    { maxTokens: 12000, temperature: 0.9, deadline: Date.now() + 55000, attemptMs: 28000 },
   );
 
   const logos = (out.logos ?? [])

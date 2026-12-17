@@ -160,7 +160,7 @@ export const siteJsonLd = {
       email: `mailto:${profile.email}`,
       worksFor: { "@type": "Organization", name: "Kakushin" },
       address: { "@type": "PostalAddress", addressLocality: "Rawalpindi", addressCountry: "PK" },
-      knowsAbout: [...skills.craft, ...skills.qa, ...skills.design],
+      knowsAbout: [...skills.uiux, ...skills.craft, ...skills.qa, ...skills.design],
       sameAs: [profile.linkedin, profile.behance],
     },
     {
@@ -168,7 +168,7 @@ export const siteJsonLd = {
       "@id": WEBSITE_ID,
       url: SITE,
       name: profile.name,
-      description: "Portfolio of Salman Sadiq, Graphic Designer & QA Engineer, with free AI design and QA tools.",
+      description: "Portfolio of Salman Sadiq, UI/UX & Graphic Designer and QA Engineer, with free AI design and QA tools.",
       publisher: { "@id": PERSON_ID },
       inLanguage: "en",
     },

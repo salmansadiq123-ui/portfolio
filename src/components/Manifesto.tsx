@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { projects, totalShots } from "@/data/projects";
 
 const text =
-  "I design brands that feel considered — logos, campaigns, books and comics — then test the products behind them until they hold up. Good design should look right and work right.";
+  "I design apps and brands that feel considered — mobile UI, logos, campaigns, books and comics — then test the products behind them until they hold up. Good design should look right and work right.";
 
 function Word({ w, i, n, progress }: { w: string; i: number; n: number; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, [i / n, (i + 1) / n], [0.15, 1]);
@@ -38,7 +38,7 @@ export default function Manifesto() {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
   const words = text.split(" ");
-  const brands = projects.filter((p) => p.type !== "Freelance & earlier").length;
+  const brands = projects.filter((p) => p.type === "Kakushin product" || p.type === "Kakushin client").length;
 
   return (
     <section className="section wrap" id="about">

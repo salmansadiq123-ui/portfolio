@@ -35,7 +35,7 @@ export default function CvPage() {
           <div>
             <h1 className="cv__name">{profile.name}</h1>
             <p className="cv__role">
-              Graphic Designer <span className="serif">&amp;</span> QA Engineer
+              UI/UX &amp; Graphic Designer <span className="serif">·</span> QA Engineer
             </p>
           </div>
           <ul className="cv__contact">
@@ -77,6 +77,20 @@ export default function CvPage() {
                   </ul>
                 </div>
               ))}
+            </section>
+
+            <section className="cv__apps">
+              <h2 className="cv__h">App UI/UX design · 2026</h2>
+              <ul className="cv__appgrid">
+                {cv.apps.map((a) => (
+                  <li key={a.name}>
+                    <h3>
+                      {a.name} <span>· {a.kind}</span>
+                    </h3>
+                    <p>{a.note}</p>
+                  </li>
+                ))}
+              </ul>
             </section>
           </div>
 

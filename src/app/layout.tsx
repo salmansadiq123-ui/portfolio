@@ -17,9 +17,9 @@ const GA_ID = "G-E1LZ7M1FLD";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
-  title: { default: "Salman Sadiq — Graphic Designer & QA Engineer", template: "%s — Salman Sadiq" },
+  title: { default: "Salman Sadiq — UI/UX & Graphic Designer, QA Engineer", template: "%s — Salman Sadiq" },
   description:
-    "Portfolio of Salman Sadiq, Graphic Designer & QA Engineer at Kakushin, Rawalpindi. Brand identity, social campaigns, editorial design and product QA.",
+    "Portfolio of Salman Sadiq, UI/UX & Graphic Designer and QA Engineer at Kakushin, Rawalpindi. Mobile app UI/UX, brand identity, social campaigns, editorial design and product QA.",
   // Defaults only — each page sets its own canonical, og:url and titles via pageMeta().
   openGraph: {
     siteName: profile.name,

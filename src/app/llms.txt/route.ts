@@ -9,7 +9,7 @@ export function GET() {
   const current = experience[0];
   const body = `# ${profile.name}
 
-> ${profile.name} is a ${profile.role} at ${current.company} in ${profile.location}, working on brand identities, logos, social campaigns and editorial design, and QA-testing web and mobile products. This site is the portfolio and hosts free AI design and QA tools.
+> ${profile.name} is a ${profile.role} at ${current.company} in ${profile.location}, working on mobile app UI/UX, brand identities, logos, social campaigns and editorial design, and QA-testing web and mobile products. This site is the portfolio and hosts free AI design and QA tools.
 
 - Email: ${profile.email}
 - LinkedIn: ${profile.linkedin}
