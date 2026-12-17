@@ -42,6 +42,8 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
       await sleep(soonest - Date.now());
       continue;
     }
+    // Not enough time left for a useful answer: stop instead of overrunning the function limit.
+    if (limit - Date.now() < 8000) break;
     const wait = lastCall + MIN_INTERVAL - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
@@ -52,7 +54,7 @@ export async function chatJson<T>(messages: ChatMessage[], { maxTokens = 1200, d
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LLM_API_KEY}` },
         body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, response_format: { type: "json_object" } }),
-        signal: AbortSignal.timeout(Math.max(5000, Math.min(attemptMs, limit - Date.now()))),
+        signal: AbortSignal.timeout(Math.max(1000, Math.min(attemptMs, limit - Date.now()))),
       });
     } catch (e) {
       lastError = `LLM request failed: ${(e as Error).message}`;

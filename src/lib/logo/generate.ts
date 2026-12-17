@@ -25,8 +25,8 @@ Rules for every SVG:
 - Keep each SVG compact (under 4000 characters). Escape & as &amp; inside text.
 Reply with JSON only: {"logos":[{"title":"short name for the direction","concept":"one sentence on the idea","palette":["#hex",...],"svg":"<svg ...>...</svg>"}]}`;
 
-export async function generateLogos(brief: LogoBrief, count: number): Promise<Logo[]> {
-  const lines = [
+function briefLines(brief: LogoBrief, count: number, avoid?: string) {
+  return [
     `Brand name: ${brief.name}`,
     brief.tagline && `Tagline: ${brief.tagline}`,
     brief.about && `What the brand does: ${brief.about}`,
@@ -34,18 +34,21 @@ export async function generateLogos(brief: LogoBrief, count: number): Promise<Lo
     `Logo type: ${brief.type}${brief.type === "Lettermark" ? " (built from the initials, name in small text below)" : ""}`,
     brief.colors ? `Colour preference: ${brief.colors}` : "Colours: choose a palette that fits the brand.",
     `Design ${count} clearly different logo directions (different concept, layout and palette for each).`,
-  ].filter(Boolean);
+    avoid,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
+async function batch(brief: LogoBrief, count: number, deadline: number, avoid?: string): Promise<Logo[]> {
   const out = await chatJson<{ logos?: Partial<Logo>[] }>(
     [
       { role: "system", content: SYSTEM },
-      { role: "user", content: lines.join("\n") },
+      { role: "user", content: briefLines(brief, count, avoid) },
     ],
-    // Short tries so a slow or overloaded model hands over to a fallback while there is still time.
-    { maxTokens: 12000, temperature: 0.9, deadline: Date.now() + 55000, attemptMs: 28000 },
+    { maxTokens: 10000, temperature: 0.9, deadline, attemptMs: 60000 },
   );
-
-  const logos = (out.logos ?? [])
+  return (out.logos ?? [])
     .map((l) => {
       const svg = sanitizeSvg(String(l.svg ?? ""));
       if (!svg) return null;
@@ -56,9 +59,22 @@ export async function generateLogos(brief: LogoBrief, count: number): Promise<Lo
         svg,
       };
     })
-    .filter((l): l is Logo => !!l)
-    .slice(0, count);
-  if (!logos.length) throw new Error("The AI didn't return a usable logo. Try again.");
+    .filter((l): l is Logo => !!l);
+}
+
+export async function generateLogos(brief: LogoBrief, count: number): Promise<Logo[]> {
+  // Two smaller requests in parallel answer much faster than one request for every logo.
+  const deadline = Date.now() + 105000;
+  const half = Math.ceil(count / 2);
+  const results = await Promise.allSettled([
+    batch(brief, half, deadline, "Lean towards bold, symbolic icon ideas."),
+    batch(brief, count - half, deadline, "Lean towards typographic and geometric ideas."),
+  ]);
+  const logos = results.flatMap((r) => (r.status === "fulfilled" ? r.value : [])).slice(0, count);
+  if (!logos.length) {
+    const failed = results.find((r): r is PromiseRejectedResult => r.status === "rejected");
+    throw new Error((failed?.reason as Error)?.message || "The AI didn't return a usable logo. Try again.");
+  }
   return logos;
 }
 
